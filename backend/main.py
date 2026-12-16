@@ -206,7 +206,7 @@ def get_vitals(db: Session = Depends(get_db), current_user: models.User = Depend
 
 @app.delete("/vitals/{vital_id}")
 def delete_vital(vital_id: int, db: Session = Depends(get_db), current_user: models.User = Depends(auth.get_current_user)):
-    vital = db.query(models.Vital).filter(models.Vital.id == vital_id, models.Vital.user_id == current_user.id).first()
+        vital = db.query(models.Vital).filter(models.Vital.id == vital_id).first()
     if not vital:
         raise HTTPException(status_code=404, detail="Vital not found")
     db.delete(vital)
